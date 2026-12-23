@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 • بشمهندس حسام</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+:root{
+  --bg:#09111e;
+  --panel:#0f1d32;
+  --gold:#f5c77e;
+  --cyan:#38bdf8;
+  --ink:#eef6ff;
+  --muted:#9db4cf;
+}
+*{box-sizing:border-box}
+body{
+
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at top,rgba(56,189,248,.14),transparent 45%),
+    linear-gradient(180deg,#070d17 0%,var(--bg) 60%,#050912 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-image:
+    linear-gradient(to right,rgba(56,189,248,.22) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(56,189,248,.22) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 64px;position:relative;z-index:1}
+.term{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--cyan);
+  background:rgba(15,29,50,.85);
+  border:1px solid rgba(56,189,248,.35);
+  border-radius:99px;
+  padding:7px 16px;
+  width:fit-content;
+  margin:0 auto 14px;
+}
+.hero{text-align:center;padding:34px 14px 20px}
+.tag{
+  display:inline-block;
+  background:rgba(245,199,126,.1);
+  border:1px solid rgba(245,199,126,.45);
+  border-radius:99px;
+  padding:6px 16px;
+  color:var(--gold);
+  font-size:13px;
+  font-family:'JetBrains Mono',monospace;
+}
+h1{
+  font-size:clamp(32px,7.2vw,60px);
+  line-height:1.25;
+  margin:16px 0 8px;
+  color:#fff;
+  text-shadow:0 0 24px rgba(56,189,248,.22);
+}
+.sub-code{
+  font-family:'JetBrains Mono',monospace;
+  direction:ltr;
+  color:var(--gold);
+  font-size:clamp(14px,3.2vw,18px);
+  letter-spacing:.5px;
+}
+.subtitle{font-size:16px;margin:12px auto;max-width:560px;color:var(--muted)}
+.card{
+  background:rgba(15,29,50,.9);
+  border:1px solid rgba(56,189,248,.22);
+  border-radius:24px;
+  padding:24px;
+  margin:22px auto;
+  box-shadow:0 16px 38px rgba(0,0,0,.4);
+  max-width:760px;
+  position:relative;
+}
+.card:before{
+  content:"";
+  position:absolute;
+  top:12px;left:12px;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 10px var(--gold);
+  opacity:.8;
+}
+h2{color:var(--gold);text-align:center;margin:0 0 16px;font-size:23px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;direction:ltr}
+.box{
+  background:rgba(7,13,23,.75);
+  border:1px solid rgba(245,199,126,.28);
+  border-radius:15px;
+  padding:14px 6px;
+}
+.num{font-family:'JetBrains Mono',monospace;font-size:clamp(24px,6vw,36px);font-weight:700;color:#fff}
+.lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);margin-top:3px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.btn{
+  border:0;
+  border-radius:99px;
+  padding:11px 22px;
+  background:linear-gradient(135deg,var(--gold),#e0a448);
+  color:#08101c;
+  font:800 14px 'Cairo';
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid rgba(56,189,248,.5);
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+}
+.btn:active{transform:scale(.97)}
+.ping-out{
+  text-align:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  color:var(--cyan);
+  min-height:20px;
+  margin-top:10px;
+}
+.envelope{
+  width:182px;height:118px;
+  margin:14px auto 16px;
+  position:relative;
+  cursor:pointer;
+  background:linear-gradient(135deg,#193357,#0e2038);
+  border:1px solid rgba(245,199,126,.55);
+  border-radius:12px;
+  box-shadow:0 12px 26px rgba(0,0,0,.45);
+  touch-action:manipulation;
+}
+.envelope:before{
+  content:"";
+  position:absolute;inset:0;
+  background:rgba(56,189,248,.16);
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  border-radius:12px;
+  pointer-events:none;
+}
+.envelope:after{
+  content:"⟁";
+  position:absolute;top:36px;left:0;right:0;
+  text-align:center;color:var(--gold);font-size:32px;
+  pointer-events:none;
+}
+.message{
+  display:none;
+  white-space:pre-line;
+  line-height:2.15;
+  font-size:16px;
+  text-align:right;
+  background:rgba(7,13,23,.78);
+  border:1px dashed rgba(245,199,126,.65);
+  border-radius:18px;
+  padding:22px;
+  color:#f5f9ff;
+}
+.message.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  margin:30px 0 0;
+  font-size:13px;
+  font-family:'JetBrains Mono',monospace;
+}
+.spark{position:fixed;pointer-events:none;animation:rise 4.4s linear forwards;z-index:5}
+@keyframes rise{from{transform:translateY(0) scale(.9);opacity:1}to{transform:translateY(-100vh) scale(1.25);opacity:0}}
+@media(max-width:500px){.card{padding:20px 15px}.message{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="term">SYS://CCE-2027 • SIGNAL: LOCKED • EXAMS: TEMPORARY</div>
+
+  <header class="hero">
+    <span class="tag">COMM &amp; COMPUTER ENG • 2027</span>
+    <h1>أغلى بشمهندس حسام</h1>
+    <div class="sub-code">Happy New Year(2027) // 5G &amp; Code Ready</div>
+    <p class="subtitle">حاجة بسيطة كده يمكن تفرحك سيكا 🤏🏻</p>
+  </header>
+
+  <section class="card">
+    <h2>العد التنازلي لـ 2027 ⏳</h2>
+    <div class="timer">
+      <div class="box"><div class="num" id="d">00</div><div class="lbl">DAYS</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lbl">HOURS</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lbl">MIN</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lbl">SEC</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="fireBtn">ألعاب نارية 🎆</button>
+      <button class="btn ghost" id="pingBtn">ping 2027()</button>
+    </div>
+    <div class="ping-out" id="pingOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>رسالة ليك 💌</h2>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الرسالة"></div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin:0 0 12px">اضغط على الظرف عشان تفتح الرسالة</p>
+    <div class="message" id="message">حاسة إن الامتحانات معكننة عليك كده ومزاجك مش أحسن حاجة، فدي حاجة بسيطة كده يمكن تفرحك سيكا 🤏🏻
+عايزة أقولك إنك من أحسن الناس اللي دخلت حياتي، وإنت ليك طبع كده مميز مختلف عن أي حد — Unique يعني، فريد من نوعك 😂❤️
+Happy New Year لأحلى هندسة ✨✨✨
+يارب السنة دي تكون سنة سعيدة عليك ومميزة عن السنين اللي فاتت، وتحقق فيها حاجات نفسك تحققها وأكتر كمان. عايزاك تعرف إنك قد أي حاجة وهتعدي كل اللي إنت قلقان منه؛ خليك بس عندك ثقة في نفسك وفي ربنا، وإن شاء الله كل حاجة هتبقى حلوة زيك 😍
+يعني إنت عارف إني مش بعرف أقول كلام حلو قد كده، بس عايزاك تعرف إن إنت غالي ومميز في حياتي 💗💗
+ولو جه يوم وإحنا مش في حياة بعض هفضل دايمًا فاكراك، وأكيد يعني إنت كمان هتفضل فاكرني مش محتاجة كلام يعني 😂
+إن شاء الله السنين دي تعدي حلوة ومفرحاك، وتتخرج منها على خير وتكون شخصية ناجحة كده أومال 🌚😂
+وهقول حاجة أخيرة برضو: إنت أحسن حاجة طلعت بيها من الجامعة دي 💕🏛️</div>
+  </section>
+
+  <div class="footer">CCE // 2027 READY — بشمهندس حسام</div>
+</div>
+
+<script>
+const target = new Date('2027-01-01T00:00:00').getTime();
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('d').textContent = String(d).padStart(2,'0');
+  document.getElementById('h').textContent = String(h).padStart(2,'0');
+  document.getElementById('m').textContent = String(m).padStart(2,'0');
+  document.getElementById('s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+function fireworks(){
+  const icons = ['🎆','✨','⚡','📡','💛','🔹'];
+  for(let i=0;i<18;i++){
+    const el = document.createElement('div');
+    el.className = 'spark';
+    el.textContent = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = (Math.random()*94) + 'vw';
+    el.style.bottom = '-24px';
+    el.style.fontSize = (18 + Math.random()*16) + 'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4500);
+  }
+}
+document.getElementById('fireBtn').addEventListener('click', fireworks);
+
+document.getElementById('pingBtn').addEventListener('click', () => {
+  const ms = Math.floor(12 + Math.random() * 19);
+  document.getElementById('pingOut').textContent = `PING 2027: ${ms}ms — GRADUATION_PATH: OK ✓`;
+  fireworks();
+});
+
+function openLetter(){
+  const msg = document.getElementById('message');
+  msg.style.display = 'block';
+  msg.classList.add('show');
+  document.getElementById('envelope').style.transform = 'translateY(-5px)';
+  fireworks();
+}
+const env = document.getElementById('envelope');
+env.addEventListener('click', openLetter);
+env.addEventListener('touchend', e => { e.preventDefault(); openLetter(); }, { passive: false });
+env.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLetter(); } });
+</script>
+</body>
+</html>
